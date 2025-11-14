@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu Bài học: Làm sạch Dữ liệu</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Sử dụng font Inter từ Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hiệu ứng highlight cho lỗi */
+        .highlight-error-missing {
+            background-color: #fef9c3; /* Vàng nhạt */
+            border: 2px dashed #facc15; /* Vàng đậm */
+        }
+        .highlight-error-duplicate {
+            background-color: #fee2e2; /* Đỏ nhạt */
+            border: 2px dashed #f87171; /* Đỏ đậm */
+        }
+        .highlight-error-format {
+            background-color: #dbeafe; /* Xanh nhạt */
+            border: 2px dashed #60a5fa; /* Xanh đậm */
+        }
+        /* Thêm transition cho mượt mà */
+        td, tr, button {
+            transition: all 0.3s ease-in-out;
+        }
+        .clue-box {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Container chính -->
+    <div class="max-w-4xl mx-auto p-6 md:p-10 my-10 bg-white rounded-2xl shadow-xl">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-700 mb-2">
+                [IT4-Bài 2.1] “Làm sạch” Dữ liệu Cộng đồng
+            </h1>
+            <p class="text-lg text-gray-600">
+                Đây là nội dung các em tìm hiểu trước bài học chính thức trên LMS.
+            </p>
+        </header>
+
+        <!-- Giới thiệu vấn đề -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">📋 Dữ liệu có lỗi là gì?</h2>
+            <p class="mb-4">
+                Hãy tưởng tượng lớp chúng ta làm khảo sát "Món ăn sáng yêu thích". Khi nhận kết quả từ Google Form, chúng ta có rất nhiều thông tin (dữ liệu).
+            </p>
+            <p class="mb-4">
+                Nhưng... đôi khi thông tin này bị lỗi hoặc chưa chính xác. Dữ liệu có lỗi có thể làm chúng ta hiểu sai vấn đề khi phân tích.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h3 class="font-bold text-red-700 text-lg mb-2">Bảng 1: Dữ liệu có lỗi</h3>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Dữ liệu bị thiếu ở một số ô.</li>
+                        <li>Thông tin của một bạn bị lặp lại 2 lần.</li>
+                        <li>Nhập chữ "Một" thay vì nhập số "1".</li>
+                    </ul>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                    <h3 class="font-bold text-green-700 text-lg mb-2">Bảng 2: Dữ liệu đã làm sạch</h3>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Đầy đủ thông tin.</li>
+                        <li>Không có thông tin bị trùng lặp.</li>
+                        <li>Đúng loại dữ liệu (số là số, chữ là chữ).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN MỚI: Nhúng video YouTube -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">📹 Lấy dữ liệu từ Google Form về Excel như thế nào?</h2>
+            <p class="mb-6 text-gray-600">
+                Video bên dưới sẽ hướng dẫn các em cách xuất dữ liệu từ Google Form (nơi chúng ta làm khảo sát) sang Google Sheet, và sau đó tải về máy tính dưới dạng file Excel để chuẩn bị cho việc "làm sạch".
+            </p>
+            
+            <!-- Thay thế video nhúng bằng link trực tiếp do lỗi 153 -->
+            <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-xl border border-gray-200 relative bg-black group cursor-pointer">
+                <!-- Ảnh nền thumbnail -->
+                <img 
+                    src="https://img.youtube.com/vi/dSxizzcgRm0/hqdefault.jpg" 
+                    alt="Thumbnail video Hướng dẫn xuất dữ liệu Google Form"
+                    class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity"
+                    onerror="this.src='https://placehold.co/1280x720/000000/ffffff?text=Video+Kh%C3%B4ng+Th%E1%BB%83+T%E1%BA%A3i'; this.alt='Không tải được thumbnail'"
+                >
+                <!-- Nút Play và link -->
+                <a href="https://www.youtube.com/watch?v=dSxizzcgRm0" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center"
+                   title="Xem video trên YouTube (mở tab mới)">
+                    
+                    <!-- Icon Play SVG -->
+                    <svg class="w-20 h-20 text-white opacity-90 group-hover:opacity-100 group-hover:scale-110 transform transition-all duration-300" 
+                         viewBox="0 0 24 24" 
+                         fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path>
+                    </svg>
+                    <span class="mt-4 text-xl font-semibold drop-shadow-md">
+                        Nhấn để xem video trên YouTube
+                    </span>
+                    <span class="text-sm opacity-80">(Video sẽ mở trong một tab mới)</span>
+                </a>
+            </div>
+            <!-- Kết thúc phần thay thế video -->
+
+        </section>
+        <!-- KẾT THÚC PHẦN MỚI -->
+
+        <!-- Trò chơi tương tác -->
+        <section class="mb-10 p-6 bg-blue-50 rounded-2xl shadow-inner border border-blue-200">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Hoạt động: Xác định các loại lỗi dữ liệu</h2>
+            <p class="text-center mb-6 text-gray-600">
+                Bên dưới là một bảng dữ liệu mẫu có lỗi. Em hãy nhấn vào các nút để xác định từng loại lỗi.
+            </p>
+
+            <!-- Bảng dữ liệu "bẩn" -->
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-max text-left rounded-lg overflow-hidden shadow-md">
+                    <thead class="bg-blue-600 text-white">
+                        <tr>
+                            <th class="p-4">STT</th>
+                            <th class="p-4">Họ tên</th>
+                            <th class="p-4">Lớp</th>
+                            <th class="p-4">Món ăn sáng</th>
+                            <th class="p-4">Số lượng (cái/gói)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr id="row-1">
+                            <td class="p-4 border-b">1</td>
+                            <td class="p-4 border-b">Nguyễn Văn An</td>
+                            <td class="p-4 border-b">4A1</td>
+                            <td class="p-4 border-b">Bánh mì</td>
+                            <td class="p-4 border-b">1</td>
+                        </tr>
+                        <tr id="row-2" class="bg-gray-50">
+                            <td class="p-4 border-b">2</td>
+                            <td class="p-4 border-b">Lê Thị Bình</td>
+                            <td class="p-4 border-b" id="cell-missing"></td>
+                            <td class="p-4 border-b">Xôi</td>
+                            <td class="p-4 border-b">1</td>
+                        </tr>
+                        <tr id="row-3">
+                            <td class="p-4 border-b">3</td>
+                            <td class="p-4 border-b">Trần Văn Cường</td>
+                            <td class="p-4 border-b">4A2</td>
+                            <td class="p-4 border-b">Phở</td>
+                            <td class="p-4 border-b" id="cell-format">Một</td>
+                        </tr>
+                        <tr id="row-4" class="bg-gray-50">
+                            <td class="p-4 border-b">4</td>
+                            <td class="p-4 border-b">Phạm Thị Dung</td>
+                            <td class="p-4 border-b">4A1</td>
+                            <td class="p-4 border-b">Bánh mì</td>
+                            <td class="p-4 border-b">2</td>
+                        </tr>
+                        <tr id="row-5">
+                            <td class="p-4 border-b">4</td>
+                            <td class="p-4 border-b">Phạm Thị Dung</td>
+                            <td class="p-4 border-b">4A1</td>
+                            <td class="p-4 border-b">Bánh mì</td>
+                            <td class="p-4 border-b">2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Các nút điều khiển -->
+            <div class="flex flex-wrap justify-center gap-4 mt-6">
+                <button onclick="findError('missing')" class="px-5 py-3 bg-yellow-400 text-yellow-900 font-semibold rounded-lg shadow-md hover:bg-yellow-500 transform hover:scale-105">
+                    Tìm: Giá trị bị thiếu
+                </button>
+                <button onclick="findError('duplicate')" class="px-5 py-3 bg-red-400 text-red-900 font-semibold rounded-lg shadow-md hover:bg-red-500 transform hover:scale-105">
+                    Tìm: Dữ liệu trùng lặp
+                </button>
+                <button onclick="findError('format')" class="px-5 py-3 bg-blue-400 text-blue-900 font-semibold rounded-lg shadow-md hover:bg-blue-500 transform hover:scale-105">
+                    Tìm: Sai định dạng
+                </button>
+                <button onclick="resetGame()" class="px-5 py-3 bg-gray-500 text-white font-semibold rounded-lg shadow-md hover:bg-gray-600">
+                    Làm mới
+                </button>
+            </div>
+
+            <!-- Hộp gợi ý -->
+            <div id="clue-box" class="mt-6 p-4 rounded-lg text-center font-medium text-lg bg-gray-100 border border-gray-300 opacity-0 h-0 overflow-hidden">
+                <!-- Nội dung gợi ý sẽ xuất hiện ở đây -->
+            </div>
+        </section>
+
+        <!-- Kết luận -->
+        <section class="text-center">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Tổng kết nội dung</h2>
+            <p class="text-lg text-gray-600 mb-4">
+                Em đã nhận diện được 3 loại lỗi dữ liệu phổ biến nhất: giá trị bị thiếu, dữ liệu trùng lặp, và sai định dạng.
+            </p>
+            <p class="text-lg text-gray-600 font-semibold">
+                "Làm sạch" dữ liệu chính là quá trình đi tìm và sửa những lỗi này. Giờ em đã sẵn sàng cho bài học chính thức trên LMS.
+            </p>
+        </section>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        const clueBox = document.getElementById('clue-box');
+        const cellMissing = document.getElementById('cell-missing');
+        const cellFormat = document.getElementById('cell-format');
+        const row4 = document.getElementById('row-4');
+        const row5 = document.getElementById('row-5');
+
+        // Hàm tìm lỗi
+        function findError(type) {
+            // Reset trước khi tìm lỗi mới
+            resetHighlights();
+
+            clueBox.style.opacity = '1';
+            clueBox.style.height = 'auto';
+
+            switch (type) {
+                case 'missing':
+                    cellMissing.classList.add('highlight-error-missing');
+                    clueBox.className = 'clue-box mt-6 p-4 rounded-lg text-center font-medium text-lg bg-yellow-100 text-yellow-800 border border-yellow-300';
+                    clueBox.innerHTML = "<strong>Giá trị bị thiếu:</strong> Ô này không có dữ liệu. Thông tin 'Lớp' của bạn Lê Thị Bình chưa được nhập.";
+                    break;
+                case 'duplicate':
+                    row4.classList.add('highlight-error-duplicate');
+                    row5.classList.add('highlight-error-duplicate');
+                    clueBox.className = 'clue-box mt-6 p-4 rounded-lg text-center font-medium text-lg bg-red-100 text-red-800 border border-red-300';
+                    clueBox.innerHTML = "<strong>Dữ liệu trùng lặp:</strong> Hàng 4 và 5 có thông tin giống hệt nhau. Có thể bạn Phạm Thị Dung đã gửi biểu mẫu 2 lần.";
+                    break;
+                case 'format':
+                    cellFormat.classList.add('highlight-error-format');
+                    clueBox.className = 'clue-box mt-6 p-4 rounded-lg text-center font-medium text-lg bg-blue-100 text-blue-800 border border-blue-300';
+                    clueBox.innerHTML = "<strong>Sai định dạng:</strong> Cột 'Số lượng' phải là SỐ (ví dụ: '1', '2'), không phải CHỮ (ví dụ: 'Một').";
+                    break;
+            }
+        }
+
+        // Hàm xóa hết highlight và text
+        function resetHighlights() {
+            cellMissing.classList.remove('highlight-error-missing');
+            row4.classList.remove('highlight-error-duplicate');
+            row5.classList.remove('highlight-error-duplicate');
+            cellFormat.classList.remove('highlight-error-format');
+            
+            clueBox.style.opacity = '0';
+            clueBox.style.height = '0';
+            clueBox.innerHTML = '';
+        }
+
+        // Hàm reset toàn bộ
+        function resetGame() {
+            resetHighlights();
+            clueBox.className = 'clue-box mt-6 p-4 rounded-lg text-center font-medium text-lg bg-gray-100 border border-gray-300';
+            clueBox.innerHTML = 'Đã làm mới. Em có thể tiếp tục xác định lỗi.';
+            clueBox.style.opacity = '1';
+            clueBox.style.height = 'auto';
+            
+            // Tự động ẩn đi sau 2 giây
+            setTimeout(() => {
+                if (clueBox.innerHTML === 'Đã làm mới. Em có thể tiếp tục xác định lỗi.') {
+                    resetHighlights();
+                }
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
